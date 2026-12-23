@@ -14,6 +14,9 @@ pnpm dev
 
 Then open http://localhost:3000.
 
+No environment variables are needed yet. They are listed in `.env.example`; to
+set them, copy that file to `.env.local`, which Git ignores.
+
 ## Checks
 
 ```bash
