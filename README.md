@@ -25,3 +25,31 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
+
+`pnpm test` skips the database tests unless `TEST_DATABASE_URL` points to a
+Postgres server. They create and drop their own temporary database. With Docker:
+
+```bash
+docker run --rm -d --name optimizer-test-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18
+```
+
+```bash
+TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm test
+```
+
+## Database
+
+After changing `lib/db/schema.ts`, create a migration and commit it:
+
+```bash
+pnpm db:generate
+```
+
+Apply migrations to the database in `.env.local`:
+
+```bash
+pnpm db:migrate
+```
+
+To use another database, pass a file that contains its `DATABASE_URL`. Use a
+direct connection string for migrations, not a pooled one.
