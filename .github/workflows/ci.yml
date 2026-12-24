@@ -55,6 +55,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Check catalog
+        run: pnpm check:catalog
+
       - name: Check that migrations match the schema
         run: |
           pnpm db:generate

@@ -22,6 +22,7 @@ set them, copy that file to `.env.local`, which Git ignores.
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm check:catalog
 pnpm test
 pnpm build
 ```
@@ -35,6 +36,15 @@ docker run --rm -d --name optimizer-test-db -e POSTGRES_PASSWORD=postgres -p 543
 
 ```bash
 TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm test
+```
+
+## Prices
+
+Prices live in `lib/catalog`. After changing one, update its `checkedAt` date
+and regenerate `PRICING_SOURCES.md`:
+
+```bash
+pnpm docs:pricing
 ```
 
 ## Database
