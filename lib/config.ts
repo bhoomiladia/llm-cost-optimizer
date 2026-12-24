@@ -22,6 +22,7 @@ export const METERLINE_DISCOUNT = 0.2;
 export const WORKLOAD_LIMITS = {
   maxLines: 10,
   maxRequestsPerMonth: 1_000_000_000,
+  maxTokensPerRequest: 10_000_000,
 } as const;
 
 export const INTAKE_LIMITS = {
