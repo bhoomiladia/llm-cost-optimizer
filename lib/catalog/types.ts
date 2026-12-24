@@ -23,7 +23,7 @@ export interface CacheOption {
 
 /** Prices that apply up to an input size. In USD per 1M tokens. */
 export interface PriceBand {
-  /** null means no upper limit. */
+  /** Includes this exact size. null means no upper limit. */
   upToInputTokens: number | null;
   input: number;
   output: number;
